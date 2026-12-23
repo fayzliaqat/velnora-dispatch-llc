@@ -6,7 +6,7 @@ export const pages: Record<string, string[]> = {
   ],
   about: [
     "About Velnora",
-    "Velnora Dispatch LLC is a truck dispatch company for independent owner-operators and small motor carriers.",
+    "Based in Sheridan, Wyoming, Velnora Dispatch LLC provides nationwide truck dispatch and 24/7 driver support for owner-operators and small fleets.",
     "Our purpose",
     "We want to make dispatch decisions easier to understand. A good conversation starts with the equipment you run, what it costs to move and when you need to be home.",
     "Working together",
@@ -74,7 +74,9 @@ for (const group of ["services", "truck-types"]) {
   if (list.length)
     pages[group] = [
       group === "services" ? "Services" : "Truck types",
-      "Choose a topic to discuss with Velnora.",
+      group === "services"
+        ? "From finding loads to handling invoices, our dispatch team supports drivers nationwide."
+        : "Explore supported equipment. For box trucks, contact us to check availability.",
     ];
   for (const [key, [name, body, q]] of list)
     pages[group + "/" + key] = [

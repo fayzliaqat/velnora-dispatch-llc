@@ -1,6 +1,6 @@
 # From local build to approved launch
 
-Only local steps have run. The owner controls accounts, billing, invitations, legal decisions and launch. Follow [cost review](costs.md) first. Use the same process in a separate private preview environment with synthetic records and a test mailbox. Never reuse production secrets. Do not publish the preview.
+The private GitHub repository is configured. Skip initial repository creation for this checkout. The owner controls accounts, billing, invitations, legal decisions and launch. Follow [cost review](costs.md) first. Use the same process in a separate private preview environment with synthetic records and a test mailbox. Never reuse production secrets. Do not publish the preview.
 
 ## Repository and hosting
 
@@ -19,7 +19,7 @@ Only local steps have run. The owner controls accounts, billing, invitations, le
 
 8. Obtain authorization for the domain. Check registrar checkout, renewal, business ownership, trademark clearance and recovery. Register in the owner's account. Enable MFA, lock and auto-renew. Preserve existing DNS records including email. Enable DNSSEC after confirming delegation.
 9. Under [Vercel Settings → Domains](https://vercel.com/docs/domains) add the apex and www. Pick the approved canonical hostname, set the other to permanent redirect and copy the exact displayed DNS values into the registrar. Use DNS-only while verifying. Wait for valid certificates. Check HTTP redirects to HTTPS, www redirects once to the canonical hostname and no unexpected host serves private pages.
-10. Set up a real monitored mailbox with the chosen email host, e.g. dispatch at the approved domain. Publish its MX and authentication records. The supplied Gmail address remains the notification recipient until approved changes in lib/business.ts. Resend sends transactional mail and does not provision this inbox.
+10. Set up a real monitored mailbox with the chosen email host, e.g. dispatch at the approved domain. Publish its MX and authentication records. Set OWNER_EMAIL privately for owner alerts. The public Gmail address is the fallback. ADMIN_EMAIL is an operator-only invitation default. Resend sends transactional mail and does not provision this inbox.
 11. In [Resend Domains](https://resend.com/docs/dashboard/domains/introduction) add a dedicated sending subdomain. Publish the displayed DKIM, return-path MX and SPF records on their specified hosts. Avoid duplicate SPF records for one name. Publish DMARC on the appropriate _dmarc host, start with monitoring, check alignment and tighten only after reviewing legitimate senders. Verify green status, create a send-only domain-scoped key, set RESEND_API_KEY and MAIL_FROM to a plain verified sender. Leave SEND_RECEIPTS=false unless approved. Review delivery logs for SPF, DKIM and DMARC passes.
 12. In [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/get-started/) add a managed widget per environment with only its exact hostname. Set NEXT_PUBLIC_TURNSTILE_SITE_KEY and TURNSTILE_SECRET. Rebuild on public key changes. Confirm expired, mismatched and missing tokens fail. Rate counters are shared in PostgreSQL automatically. Confirm Vercel overwrites client IP headers before accepting traffic. Do not put an unverified proxy in front.
 

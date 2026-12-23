@@ -151,7 +151,7 @@ export async function deliver() {
         },
         body: JSON.stringify({
           from: MAIL_FROM,
-          to: receipt ? lead.email : business.email,
+          to: receipt ? lead.email : process.env.OWNER_EMAIL || business.email,
           subject,
           text: body,
           html:

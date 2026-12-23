@@ -156,7 +156,7 @@ nav details div {
   position: absolute;
   background: #132236;
   padding: 14px 22px;
-  width: 210px;
+  width: 260px;
   top: 100%;
 }
 .call {
@@ -576,7 +576,7 @@ input::placeholder {
   display: block;
   margin-bottom: 16px;
 }
-@media (max-width: 1160px) {
+@media (max-width: 1390px) {
   .wrap {
     width: 90%;
   }
@@ -605,7 +605,7 @@ input::placeholder {
     padding: 12px 18px;
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .bar {
     height: 74px;
   }
@@ -858,7 +858,7 @@ footer img {
 .bar nav:has(details:nth-of-type(3)) {
   gap: 12px;
 }
-@media (min-width: 701px) and (max-width: 960px) {
+@media (min-width: 701px) and (max-width: 1120px) {
   .hero:before {
     background:
       linear-gradient(90deg, #07121ef5, #07121ebb 42%, transparent 73%),

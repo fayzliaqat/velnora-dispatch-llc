@@ -1,6 +1,6 @@
 # Velnora Dispatch LLC
 
-A carrier inquiry website with a trip calculator and a private owner inbox. Local implementation only. No paid resources or public deployment.
+A carrier inquiry website with a trip calculator and a private owner inbox. Private GitHub source with a local preview. No paid resources or public deployment.
 
 ![Homepage](docs/screenshots/home1440.webp)
 
@@ -18,7 +18,7 @@ Open [localhost](http://localhost:3000) using that hostname for forms. Stop the 
 
 ## Private access
 
-Run `node --env-file=.env.local scripts/admin.mjs you@example.com` with the authorized local email. On a secured computer open the indicated private invite file, store the password in a password manager and enroll its secret as a manual time-based key in an authenticator. Securely remove the file immediately. Do not share or sync it. Visit [/admin/login](http://localhost:3000/admin/login). No default owner exists. See [owner guide](docs/owner.md) for recovery.
+Run `node --env-file=.env.local scripts/admin.mjs you@example.com` with the authorized local email. On a secured computer open the indicated private invite file, store the password in a password manager and enroll its secret as a manual time-based key in an authenticator. Securely remove the file immediately. Do not share or sync it. Visit [/admin/login](http://localhost:3000/admin/login). No default owner exists. Set ADMIN_EMAIL in the private environment to use the invite script without an email argument. Set OWNER_EMAIL separately for owner notifications. Neither variable grants access by itself. See [owner guide](docs/owner.md) for recovery.
 
 ## Validation
 
@@ -38,7 +38,7 @@ In another terminal run `node scripts/smoke.mjs` and optionally `node scripts/sc
 
 ## Code map
 
-- app and components contain the pages and forms. lib/pages.ts holds the copy. lib/business.ts owns contact information and the reviewed path list. After approval add e.g. services/load-booking without the leading slash. Update the default-denial fixture in tests/unit.ts, review the menus and rebuild.
+- app and components contain the pages and forms. lib/pages.ts holds the copy. lib/business.ts owns contact information and the reviewed path list. Add newly approved paths without a leading slash. Update the approval counts in tests/unit.ts, review the menus and rebuild.
 - lib/schema.ts holds Zod rules, CSV escaping and calculator math. For 400 loaded miles, 100 empty miles, $1,200 gross, $4 fuel at 5 MPG, $20 tolls, $10 other costs and a hypothetical 5% fee, remaining revenue is $710.
 - lib/server.ts and app/api implement PostgreSQL operations, OTPAuth, Cloudflare Turnstile and Resend. Mail remains pending locally. See [.env.example](.env.example) and [deployment](docs/deployment.md).
 

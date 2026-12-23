@@ -9,7 +9,14 @@ import {
   CalendarDays,
   Truck,
 } from "lucide-react";
-import { business as b, dial, faqs, entries } from "@/lib/business";
+import {
+  business as b,
+  dial,
+  faqs,
+  entries,
+  onboarding,
+  terms,
+} from "@/lib/business";
 import { pages } from "@/lib/pages";
 import { Hero, Trip } from "@/components/site";
 import { Form } from "@/components/form";
@@ -85,6 +92,16 @@ function FAQ() {
 function Contact() {
   return (
     <div className="contact">
+      <strong>{b.coverage}</strong>
+      <p>{b.hours}</p>
+      <address>{b.address}</address>
+      <a href={dial(b.secondary)}>
+        <Phone /> {b.secondaryLabel} · Additional line
+      </a>
+      <div className="actions">
+        <a href={"sms:" + dial(b.phone).slice(4)}>Text dispatch</a>
+        <a href={"https://wa.me/" + b.phone.replace(/\D/g, "")}>WhatsApp</a>
+      </div>
       <a href={dial(b.phone)}>
         <Phone />
         {b.phone}
@@ -118,6 +135,14 @@ export default async function Page({ params, searchParams }: Props) {
     return (
       <>
         <Hero />
+        <div className="wrap row">
+          <a href="/services">
+            <strong>Explore dispatch services →</strong>
+          </a>
+          <a href="/truck-types">
+            <strong>Supported equipment →</strong>
+          </a>
+        </div>
         <section className="wrap approach" id="approach">
           <div className="eyebrow">Why Velnora</div>
           <h2>Dispatch built around you.</h2>
@@ -210,7 +235,9 @@ export default async function Page({ params, searchParams }: Props) {
         {slug === "resources" && <Trip />}
         {blocks.length > 0 && (
           <article className="copy">
-            {equipment ? (
+            {equipment === "power-only" ? (
+              <img src="/road2.webp" alt="Tractor wheels and fuel tank" />
+            ) : equipment ? (
               <Equipment name={name} kind={equipment} />
             ) : (
               !legal && (
@@ -263,7 +290,16 @@ export default async function Page({ params, searchParams }: Props) {
           ))}
       </div>
       {slug === "faq" && <FAQ />}
-      {slug === "how-it-works" && <Steps />}
+      {slug === "how-it-works" && (
+        <>
+          <Steps />
+          <section className="wrap faq">
+            <h2>Carrier onboarding</h2>
+            <p>{onboarding}</p>
+            <p>{terms}</p>
+          </section>
+        </>
+      )}
       {!form && !legal && slug !== "thank-you" && <CTA equipment={equipment} />}
     </>
   );

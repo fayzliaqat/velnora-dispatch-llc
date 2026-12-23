@@ -35,8 +35,9 @@ export default async function Layout({
               </a>
               <a href={dial(b.phone)}>{b.phone}</a>
               {b.secondaryVerified && /^\+1\d{10}$/.test(b.secondary) && (
-                <a href={dial(b.secondary)}>{b.secondary}</a>
+                <a href={dial(b.secondary)}>{b.secondaryLabel}</a>
               )}
+              <address>{b.address}</address>
               <a href={"mailto:" + b.email}>{b.email}</a>
             </div>
             <div>
@@ -71,6 +72,8 @@ export default async function Layout({
               name: b.name,
               email: b.email,
               telephone: b.phone,
+              address: b.address,
+              areaServed: "US",
               url: process.env.SITE_URL,
             }).replace(/</g, "\\u003c"),
           }}

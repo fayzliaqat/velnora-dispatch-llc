@@ -1,6 +1,6 @@
-# Final local QA report · 23 December 2026
+# Initial local QA report · 23 December 2026
 
-**Local build verified. Public launch pending.** No public deployment, cloud project creation, domain purchase, GitHub push, owner provisioning or actual emails. Docker Desktop 28.4 with PostgreSQL 17, Node 24.18, Windows 11 and Chrome. See [setup and commands](../README.md).
+**Local build verified. Public launch pending.** These results predate the expanded carrier profile and private GitHub push. No public deployment or live email verification. Docker Desktop 28.4 with PostgreSQL 17, Node 24.18, Windows 11 and Chrome. See [setup and commands](../README.md).
 
 ## Evidence
 
@@ -29,3 +29,7 @@ Run `npx lighthouse http://localhost:3000 --chrome-flags="--headless" --output=j
 - Check physical iOS and Android devices, Safari and Firefox, zoom, assisted navigation, legal language, approved equipment accuracy and any analytics consent. No independent penetration test or compliance claim.
 - Protect admin browsing history and redact query strings in hosting logs because searches can contain contact information. Review authentication and provisioning with a security professional. Recovery is operator-assisted. No self-service password reset.
 - QA databases remain isolated in local Docker. The main development inbox is independent. No synthetic customers were loaded into a live environment.
+
+## Carrier profile verification
+
+After enabling seven services and five equipment pages, all 26 public routes and login passed the route and responsive checks. All five browser suites, six unit tests, two integration checks, nine smoke checks, lint, formatting, type checking and production build passed locally. Lighthouse scores above refer to the earlier design.

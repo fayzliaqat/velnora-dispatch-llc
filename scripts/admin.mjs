@@ -2,7 +2,7 @@ import { randomBytes, scryptSync, createCipheriv } from "node:crypto";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { Secret } from "otpauth";
 import postgres from "postgres";
-const email = process.argv[2]?.toLowerCase();
+const email = (process.argv[2] || process.env.ADMIN_EMAIL)?.toLowerCase();
 if (!/^[^\s@]+@[^\s@]+\.\w+$/.test(email))
   throw Error("Supply the invited admin email");
 const local =

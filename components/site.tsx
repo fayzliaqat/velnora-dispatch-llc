@@ -146,8 +146,9 @@ export function Hero() {
           <em>Your terms.</em>
         </h1>
         <p>
-          Dispatch support for owner-operators and small fleets. Stay in control
-          of your lanes, your schedule, and your bottom line.
+          Nationwide truck dispatch and 24/7 driver support for owner-operators
+          and small fleets. Stay in control of your lanes, your schedule, and
+          your bottom line.
         </p>
         <div className="actions">
           <a className="btn" href="/get-started">

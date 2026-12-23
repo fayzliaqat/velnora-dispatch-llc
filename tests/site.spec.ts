@@ -39,8 +39,15 @@ test("Routes, links, responsive layout and axe", async ({ page, request }) => {
       .toEqual([]);
   }
   for (const link of links)
-    expect(Object.hasOwn(pages, link.slice(1)), link).toBeTruthy();
-  for (const path of ["/truck-types/reefer", "/services", "/unknown"])
+    expect(
+      Object.hasOwn(pages, link.split("?")[0].slice(1)),
+      link,
+    ).toBeTruthy();
+  for (const path of [
+    "/truck-types/hotshot",
+    "/services/broker-setup",
+    "/unknown",
+  ])
     expect((await request.get(path)).status()).toBe(404);
   expect(await (await request.get("/sitemap.xml")).text()).not.toContain(
     "thank-you",
@@ -59,7 +66,7 @@ test("Mobile navigation, keyboard, trip and gallery", async ({ page }) => {
   await page.getByRole("button", { name: "Menu" }).click();
   await page.getByText("Resources", { exact: true }).first().click();
   await page.keyboard.press("Escape");
-  await page.locator("nav summary").first().press("Enter");
+  await page.locator("nav summary").last().press("Enter");
   await page.locator("nav").getByText("Trip Calculator").click();
   for (const [i, v] of [
     "400",
